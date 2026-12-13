@@ -1,0 +1,19 @@
+import { Form, Link, useActionData } from 'react-router-dom'
+
+export function ForgotPasswordPage() {
+  const actionData = useActionData() as { error?: string } | undefined
+
+  return (
+    <section className="mx-auto flex min-h-screen max-w-md items-center px-6">
+      <Form method="post" className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h1 className="mb-6 text-2xl font-bold">Forgot password</h1>
+        {actionData?.error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{actionData.error}</p>}
+        <div className="space-y-4">
+          <input name="email" type="email" required placeholder="Email" className="w-full rounded-lg border border-slate-300 px-4 py-3" />
+          <Link className="block text-sm text-blue-600" to="/login">Back to login</Link>
+        </div>
+        <button className="mt-6 w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white">Send reset OTP</button>
+      </Form>
+    </section>
+  )
+}
