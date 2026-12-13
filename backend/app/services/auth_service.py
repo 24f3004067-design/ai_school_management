@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 
@@ -25,6 +25,12 @@ def register_user(user, db: Session):
             detail="Email already registered"
         )
 
+    if db.query(User).filter(User.username == user.username).first():
+        raise HTTPException(
+            status_code=400,
+            detail="Username already taken"
+        )
+
     new_user = User(
         username=user.username,
         email=user.email,
@@ -33,7 +39,19 @@ def register_user(user, db: Session):
     )
 
     db.add(new_user)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Username or email already registered"
+        )
+    except SQLAlchemyError:
+        # Any other DB error: undo the failed transaction so the
+        # session is clean, then let FastAPI return a 500.
+        db.rollback()
+        raise
     db.refresh(new_user)
 
     return new_user
