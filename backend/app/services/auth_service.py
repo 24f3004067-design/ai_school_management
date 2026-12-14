@@ -1,16 +1,16 @@
-from datetime import datetime, timezone
-
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 
-from models.auth.authmodel import BlacklistedToken, User
-from core.security import (
+
+from app.models.auth.authmodel import User
+from app.core.security import (
     hash_password,
     verify_password,
     create_access_token,
     verify_access_token
 )
+
 
 
 # Register user
@@ -83,38 +83,6 @@ def login_user(user, db: Session):
 
 
 # Logout user
-def logout_user(token: str, db: Session):
-    payload = verify_access_token(token)
-
-    existing_token = db.query(BlacklistedToken).filter(
-        BlacklistedToken.token == token
-    ).first()
-    
-    if existing_token:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token has already been invalidated"
-        )
-
-    exp = payload.get("exp")
-    expires_at = (
-        datetime.fromtimestamp(exp, tz=timezone.utc)
-        if exp is not None
-        else datetime.now(timezone.utc)
-    )
-
-    blacklisted_token = BlacklistedToken(
-        token=token,
-        expires_at=expires_at
-    )
-    db.add(blacklisted_token)
-    try:
-        db.commit()
-    except IntegrityError:
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token has already been invalidated"
-        )
-
+def logout_user(token: str):
+    verify_access_token(token)
     return {"message": "Logged out successfully"}

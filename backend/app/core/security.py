@@ -7,17 +7,12 @@ import bcrypt
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy.orm import Session
 
-from config import (
+from app.config import (
     JWT_SECRET_KEY,
     JWT_ALGORITHM,
     ACCESS_TOKEN_EXPIRE_MINUTES
 )
-from database import get_db
-from models.auth.authmodel import BlacklistedToken
-
-
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
@@ -97,18 +92,5 @@ def get_bearer_token(
 
 def get_active_token_payload(
     token: str = Depends(get_bearer_token),
-    db: Session = Depends(get_db),
 ) -> dict:
-    payload = verify_access_token(token)
-
-    is_blacklisted = db.query(BlacklistedToken).filter(
-        BlacklistedToken.token == token
-    ).first()
-    if is_blacklisted:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token has been revoked",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-
-    return payload
+    return verify_access_token(token)

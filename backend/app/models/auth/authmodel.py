@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from sqlalchemy import Column, Integer,Boolean, String, DateTime, Enum
-from database import Base
+from app.database import Base
 
 
 def get_current_time():
@@ -37,16 +37,3 @@ class User(Base):
 
     is_active = Column(Boolean, nullable=False, default=True)
 
-
-class BlacklistedToken(Base):
-
-    __tablename__ = "blacklisted_tokens"
-
-    id = Column(Integer, primary_key=True, index=True)
-    token = Column(String(512), unique=True, index=True, nullable=False)
-    expires_at = Column(DateTime(timezone=True), nullable=False)
-    blacklisted_at = Column(
-        DateTime(timezone=True),
-        nullable=False,
-        default=get_current_time
-    )
