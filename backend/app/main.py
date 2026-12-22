@@ -1,8 +1,16 @@
+import os
+
 from fastapi import FastAPI
 from app.database import Base, engine
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers.authrouter import router as auth_router
 
+
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+    if origin.strip()
+]
 
 app = FastAPI(title="AI School SaaS API",
               description="API for AI School SaaS",
@@ -12,10 +20,10 @@ app = FastAPI(title="AI School SaaS API",
 Base.metadata.create_all(bind=engine) 
 
  
-# Add CORS middleware to allow requests from any origin
+# Allow browser requests only from configured frontend origins.
 app.add_middleware( 
     CORSMiddleware,
-    allow_origins=["*"], 
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
