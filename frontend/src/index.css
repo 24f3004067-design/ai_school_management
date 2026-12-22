@@ -1,2 +1,13 @@
 @import "tailwindcss";
- 
+
+@layer base {
+  /* Hide visible scrollbars across root and scrollable containers while keeping scrolling functional */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
