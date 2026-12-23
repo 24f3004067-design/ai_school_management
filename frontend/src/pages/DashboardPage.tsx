@@ -23,8 +23,7 @@ import type { DashboardLoaderData } from '@/router'
 
 const DashboardAnalytics = lazy(() => import('@/components/charts/DashboardAnalytics'))
 
-const modules = [
-  { icon: LuScanLine, title: 'OMR evaluation' },
+const upcomingModules = [
   { icon: LuChartColumn, title: 'Exam analytics' },
   { icon: LuTarget, title: 'Learning gap detection' },
   { icon: LuLightbulb, title: 'Teacher recommendations' },
@@ -64,7 +63,14 @@ export function DashboardPage() {
             <LuChartColumn className="h-4 w-4" />
             Overview
           </Link>
-          {modules.map(({ icon: Icon, title }) => (
+          <Link
+            to="/omr"
+            className="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white"
+          >
+            <LuScanLine className="h-4 w-4" />
+            OMR evaluation
+          </Link>
+          {upcomingModules.map(({ icon: Icon, title }) => (
             <div
               key={title}
               aria-disabled="true"
@@ -172,7 +178,15 @@ export function DashboardPage() {
           <section>
             <h2 className="font-semibold text-slate-900">Modules</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {modules.map(({ icon: Icon, title }) => (
+              <Link
+                to="/omr"
+                className="rounded-2xl border border-blue-200 bg-white p-5 transition hover:border-blue-400 hover:shadow-sm"
+              >
+                <LuScanLine className="h-5 w-5 text-blue-600" />
+                <p className="mt-3 font-medium text-slate-900">OMR evaluation</p>
+                <p className="mt-1 text-xs font-medium text-emerald-700">Master key workflow ready</p>
+              </Link>
+              {upcomingModules.map(({ icon: Icon, title }) => (
                 <div key={title} className="rounded-2xl border border-dashed border-slate-300 bg-white p-5">
                   <Icon className="h-5 w-5 text-blue-600" />
                   <p className="mt-3 font-medium text-slate-900">{title}</p>

@@ -12,6 +12,12 @@ import { FormInput } from '@/components/FormInput'
 import { loginSchema, type LoginFormValues } from '@/schemas/authSchemas'
 import { useAuthStore } from '@/store/authStore'
 
+const DEMO_CREDENTIALS = [
+  { role: 'Admin', email: 'admin@school.edu', password: 'admin1234', badge: 'bg-blue-100 text-blue-800' },
+  { role: 'Teacher', email: 'teacher@school.edu', password: 'teacher1234', badge: 'bg-teal-100 text-teal-800' },
+  { role: 'Student', email: 'student@school.edu', password: 'student1234', badge: 'bg-slate-200 text-slate-800' },
+] as const
+
 export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -24,6 +30,7 @@ export function LoginPage() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -32,6 +39,11 @@ export function LoginPage() {
       password: registeredEmail ? '' : 'demo1234',
     },
   })
+
+  function fillCredentials(email: string, password: string) {
+    setValue('email', email, { shouldValidate: true })
+    setValue('password', password, { shouldValidate: true })
+  }
 
   // 2. API call with loading/error state (TanStack Query)
   const loginMutation = useMutation({
@@ -79,6 +91,26 @@ export function LoginPage() {
           {loginMutation.isPending ? 'Logging in...' : 'Log in'}
         </Button>
       </form>
+
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+        <p className="text-xs font-semibold text-slate-700">Demo login credentials (click to fill)</p>
+        <div className="mt-2.5 space-y-2">
+          {DEMO_CREDENTIALS.map(({ role, email, password, badge }) => (
+            <button
+              key={role}
+              type="button"
+              onClick={() => fillCredentials(email, password)}
+              className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-xs transition hover:border-blue-400 hover:bg-blue-50/40"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <span className={`shrink-0 rounded-full px-2 py-0.5 font-semibold ${badge}`}>{role}</span>
+                <span className="truncate font-medium text-slate-800">{email}</span>
+              </span>
+              <span className="shrink-0 font-mono text-slate-500">{password}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </AuthLayout>
   )
 }

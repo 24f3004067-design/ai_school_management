@@ -12,3 +12,6 @@ export const RegisterPage = lazy(() =>
 export const DashboardPage = lazy(() =>
   import('@/pages/DashboardPage').then(({ DashboardPage }) => ({ default: DashboardPage })),
 )
+export const OmrEvaluationPage = lazy(() =>
+  import('@/pages/OmrEvaluationPage').then(({ OmrEvaluationPage }) => ({ default: OmrEvaluationPage })),
+)

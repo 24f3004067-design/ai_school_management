@@ -9,3 +9,6 @@ SQLAlchemy==2.1.10
 psycopg[binary]==3.3.9
 PyJWT==2.15.1
 bcrypt==5.1.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pymupdf==2.3
