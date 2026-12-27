@@ -14,6 +14,7 @@ from app.services.omr.template import (
     get_subject_code_grid,
 )
 
+
 STD_ROLL_PATTERN = re.compile(r"^\d{4}$")
 STD_SUBJECT_PATTERN = re.compile(r"^[A-Z]{3}\d{2}$")
 
@@ -105,9 +106,9 @@ def _extract_via_standard_template(page: LoadedSheetPage) -> SheetExtractionResu
         uncertain_questions=uncertain_questions,
         review_required=review_required,
         issues=issues,
-        rotation_applied=aligned.rotation_applied,
+        rotation_applied=aligned.rotation_applied, 
     )
-
+ 
 
 def process_loaded_page(page: LoadedSheetPage) -> SheetExtractionResult:
     """Try the standard fiducial template first; fall back to layout-agnostic detection."""
