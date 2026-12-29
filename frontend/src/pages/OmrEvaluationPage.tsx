@@ -8,6 +8,7 @@ import {
   LuChevronUp,
   LuCircleAlert,
   LuCircleCheck,
+  LuClipboardList,
   LuGraduationCap,
   LuHistory,
   LuKeyRound,
@@ -16,7 +17,6 @@ import {
   LuScanLine,
   LuShieldAlert,
   LuUpload,
-  LuUsers,
 } from 'react-icons/lu'
 import { getErrorMessage } from '@/api/client'
 import {
@@ -304,8 +304,8 @@ export function OmrEvaluationPage() {
 
   const missingKeyEdits = selectedExam
     ? Array.from({ length: selectedExam.total_questions }, (_, idx) => String(idx + 1)).filter(
-        (q) => !masterEdits[q],
-      )
+      (q) => !masterEdits[q],
+    )
     : []
 
   const canSubmitConfirm =
@@ -335,11 +335,11 @@ export function OmrEvaluationPage() {
             Overview
           </Link>
           <Link
-            to="/students"
+            to="/exams"
             className="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white"
           >
-            <LuUsers className="h-4 w-4" />
-            Students
+            <LuClipboardList className="h-4 w-4" />
+            Exams
           </Link>
           <Link
             to="/omr"
@@ -607,20 +607,18 @@ export function OmrEvaluationPage() {
                           setExpandedSubmissionId(null)
                           setShowUpdateUploader(false)
                         }}
-                        className={`rounded-xl border p-4 text-left transition ${
-                          selected
-                            ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-600'
-                            : 'border-slate-200 bg-white hover:border-slate-300'
-                        }`}
+                        className={`rounded-xl border p-4 text-left transition ${selected
+                          ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-600'
+                          : 'border-slate-200 bg-white hover:border-slate-300'
+                          }`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <p className="font-semibold text-slate-900">{exam.name}</p>
                           <span
-                            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                              exam.has_verified_master_key
-                                ? 'bg-emerald-100 text-emerald-800'
-                                : 'bg-amber-100 text-amber-800'
-                            }`}
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${exam.has_verified_master_key
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : 'bg-amber-100 text-amber-800'
+                              }`}
                           >
                             {exam.has_verified_master_key
                               ? `Key v${exam.active_master_key_version}`
@@ -731,11 +729,10 @@ export function OmrEvaluationPage() {
                     <div className="space-y-4">
                       <div className="flex flex-wrap gap-2">
                         <span
-                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                            pendingKey.subject_code_matches
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-red-100 text-red-800'
-                          }`}
+                          className={`rounded-full px-3 py-1 text-xs font-semibold ${pendingKey.subject_code_matches
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-red-100 text-red-800'
+                            }`}
                         >
                           Subject code: {pendingKey.detected_subject_code ?? 'Unreadable'}{' '}
                           {pendingKey.subject_code_matches
@@ -774,11 +771,10 @@ export function OmrEvaluationPage() {
                           return (
                             <div
                               key={q}
-                              className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${
-                                isFlagged
-                                  ? 'border-amber-300 bg-amber-50'
-                                  : 'border-slate-200 bg-slate-50'
-                              }`}
+                              className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${isFlagged
+                                ? 'border-amber-300 bg-amber-50'
+                                : 'border-slate-200 bg-slate-50'
+                                }`}
                             >
                               <div>
                                 <span className="font-semibold text-slate-900">Q{q}</span>
@@ -799,11 +795,10 @@ export function OmrEvaluationPage() {
                                           [pendingKey.id]: { ...masterEdits, [q]: opt },
                                         }))
                                       }
-                                      className={`h-8 w-8 rounded-md text-xs font-bold transition ${
-                                        active
-                                          ? 'bg-blue-600 text-white'
-                                          : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
-                                      }`}
+                                      className={`h-8 w-8 rounded-md text-xs font-bold transition ${active
+                                        ? 'bg-blue-600 text-white'
+                                        : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                                        }`}
                                     >
                                       {opt}
                                     </button>
@@ -897,13 +892,12 @@ export function OmrEvaluationPage() {
                           {lastBatchResult.items.map((item, idx) => (
                             <li key={idx} className="flex flex-wrap items-center gap-2">
                               <span
-                                className={`rounded-full px-2 py-0.5 font-semibold ${
-                                  item.outcome === 'evaluated'
-                                    ? 'bg-emerald-100 text-emerald-800'
-                                    : item.outcome === 'needs_review'
-                                      ? 'bg-amber-100 text-amber-800'
-                                      : 'bg-red-100 text-red-800'
-                                }`}
+                                className={`rounded-full px-2 py-0.5 font-semibold ${item.outcome === 'evaluated'
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : item.outcome === 'needs_review'
+                                    ? 'bg-amber-100 text-amber-800'
+                                    : 'bg-red-100 text-red-800'
+                                  }`}
                               >
                                 {item.outcome}
                               </span>
@@ -975,13 +969,12 @@ export function OmrEvaluationPage() {
                                 </td>
                                 <td className="px-3 py-3">
                                   <span
-                                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                                      sub.status === 'evaluated'
-                                        ? 'bg-emerald-100 text-emerald-800'
-                                        : sub.status === 'needs_review'
-                                          ? 'bg-amber-100 text-amber-800'
-                                          : 'bg-red-100 text-red-800'
-                                    }`}
+                                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${sub.status === 'evaluated'
+                                      ? 'bg-emerald-100 text-emerald-800'
+                                      : sub.status === 'needs_review'
+                                        ? 'bg-amber-100 text-amber-800'
+                                        : 'bg-red-100 text-red-800'
+                                      }`}
                                   >
                                     {sub.evaluation_stopped ? 'Stopped' : sub.status.replace('_', ' ')}
                                   </span>
@@ -1041,13 +1034,12 @@ export function OmrEvaluationPage() {
                                                     </td>
                                                     <td className="px-3 py-2 text-center">
                                                       <span
-                                                        className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold ${
-                                                          ans.is_correct === true
-                                                            ? 'bg-emerald-100 text-emerald-700'
-                                                            : ans.is_correct === false
-                                                              ? 'bg-red-100 text-red-700'
-                                                              : 'bg-slate-100 text-slate-500'
-                                                        }`}
+                                                        className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold ${ans.is_correct === true
+                                                          ? 'bg-emerald-100 text-emerald-700'
+                                                          : ans.is_correct === false
+                                                            ? 'bg-red-100 text-red-700'
+                                                            : 'bg-slate-100 text-slate-500'
+                                                          }`}
                                                       >
                                                         {ans.result_symbol}
                                                       </span>

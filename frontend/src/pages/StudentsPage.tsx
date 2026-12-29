@@ -5,6 +5,7 @@ import Skeleton from 'react-loading-skeleton'
 import { toast } from 'react-toastify'
 import {
   LuChartColumn,
+  LuClipboardList,
   LuGraduationCap,
   LuLogOut,
   LuPencil,
@@ -175,6 +176,13 @@ export function StudentsPage() {
           >
             <LuUsers className="h-4 w-4" />
             Students
+          </Link>
+          <Link
+            to="/exams"
+            className="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white"
+          >
+            <LuClipboardList className="h-4 w-4" />
+            Exams
           </Link>
           <Link
             to="/omr"

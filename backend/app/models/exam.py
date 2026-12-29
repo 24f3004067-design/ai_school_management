@@ -12,9 +12,9 @@ class Exam(Base):
     title = Column(String(150), nullable=False)
     subject = Column(String(100), nullable=False)
     class_name = Column(String(30), nullable=False)
-    created_by = Column(Integer, ForeignKey("users.id"))
+    created_by = Column(Integer, ForeignKey("users.id"), nullable=False)
     approved_by = Column(Integer, ForeignKey("users.id"), nullable=True)
-    status = Column(String(30), default="draft")
+    status = Column(String(30), nullable=False, default="draft")
     created_at = Column(DateTime(timezone=True), default=get_current_time)
     updated_at = Column(
         DateTime(timezone=True),
@@ -25,4 +25,4 @@ class Exam(Base):
     approver = relationship("User", foreign_keys=[approved_by])
     answer_keys = relationship("MasterAnswerKey", back_populates="exam")
     submissions = relationship("OMRSubmission", back_populates="exam")
-    results = relationship("ExamResult", back_populates="exam")
+    results = relationship("ExamResult", back_populates="exam") 

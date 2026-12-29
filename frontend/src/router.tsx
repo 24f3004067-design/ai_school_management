@@ -6,7 +6,7 @@ import { queryClient } from '@/api/queryClient'
 import { useAuthStore } from '@/store/authStore'
 import { decodeToken, isTokenExpired } from '@/utils/jwt'
 import { ErrorPage } from '@/pages/ErrorPage'
-import { DashboardPage, LandingPage, LoginPage, OmrEvaluationPage, RegisterPage, StudentsPage } from '@/pages/lazyPages'
+import { AnswerKeysPage, DashboardPage, ExamsPage, LandingPage, LoginPage, OmrEvaluationPage, RegisterPage, StudentsPage } from '@/pages/lazyPages'
 
 function withPageLoading(element: ReactNode) {
   return (
@@ -78,6 +78,8 @@ export const router = createBrowserRouter([
       { path: 'register', element: withPageLoading(<RegisterPage />), loader: guestOnlyLoader },
       { path: 'dashboard', element: withPageLoading(<DashboardPage />), loader: protectedLoader },
       { path: 'students', element: withPageLoading(<StudentsPage />), loader: protectedLoader },
+      { path: 'exams', element: withPageLoading(<ExamsPage />), loader: protectedLoader },
+      { path: 'exams/:examId/answer-keys', element: withPageLoading(<AnswerKeysPage />), loader: protectedLoader },
       { path: 'omr', element: withPageLoading(<OmrEvaluationPage />), loader: protectedLoader },
       { path: 'logout', action: logoutAction },
     ],

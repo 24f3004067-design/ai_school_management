@@ -5,6 +5,7 @@ import Skeleton from 'react-loading-skeleton'
 import {
   LuBrainCircuit,
   LuChartColumn,
+  LuClipboardList,
   LuClock,
   LuGraduationCap,
   LuLightbulb,
@@ -70,6 +71,13 @@ export function DashboardPage() {
           >
             <LuUsers className="h-4 w-4" />
             Students
+          </Link>
+          <Link
+            to="/exams"
+            className="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white"
+          >
+            <LuClipboardList className="h-4 w-4" />
+            Exams
           </Link>
           <Link
             to="/omr"
@@ -193,6 +201,14 @@ export function DashboardPage() {
                 <LuUsers className="h-5 w-5 text-teal-600" />
                 <p className="mt-3 font-medium text-slate-900">Students</p>
                 <p className="mt-1 text-xs font-medium text-emerald-700">Directory connected</p>
+              </Link>
+              <Link
+                to="/exams"
+                className="rounded-2xl border border-amber-200 bg-white p-5 transition hover:border-amber-400 hover:shadow-sm"
+              >
+                <LuClipboardList className="h-5 w-5 text-amber-600" />
+                <p className="mt-3 font-medium text-slate-900">Exams</p>
+                <p className="mt-1 text-xs font-medium text-emerald-700">CRUD &amp; submit connected</p>
               </Link>
               <Link
                 to="/omr"
