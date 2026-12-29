@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from app.core.security import get_bearer_token
+from app.core.security import get_bearer_token, get_current_user
+from app.models.authmodel import User
 from app.database import get_db
 from app.schemas.authschema import (
     LogoutResponse,
@@ -24,6 +25,12 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
 @router.post("/login", response_model=TokenResponse)
 def login(user: UserLogin, db: Session = Depends(get_db)):
     return login_user(user, db)
+
+
+# Current logged-in user endpoint
+@router.get("/me", response_model=UserResponse)
+def me(current_user: User = Depends(get_current_user)):
+    return current_user
 
 
 # Logout endpoint

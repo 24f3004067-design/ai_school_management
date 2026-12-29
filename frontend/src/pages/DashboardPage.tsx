@@ -14,6 +14,7 @@ import {
   LuServer,
   LuTarget,
   LuUser,
+  LuUsers,
 } from 'react-icons/lu'
 import { apiStatusQueryKey, getApiStatus } from '@/api/auth'
 import { getErrorMessage } from '@/api/client'
@@ -62,6 +63,13 @@ export function DashboardPage() {
           >
             <LuChartColumn className="h-4 w-4" />
             Overview
+          </Link>
+          <Link
+            to="/students"
+            className="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white"
+          >
+            <LuUsers className="h-4 w-4" />
+            Students
           </Link>
           <Link
             to="/omr"
@@ -178,6 +186,14 @@ export function DashboardPage() {
           <section>
             <h2 className="font-semibold text-slate-900">Modules</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Link
+                to="/students"
+                className="rounded-2xl border border-teal-200 bg-white p-5 transition hover:border-teal-400 hover:shadow-sm"
+              >
+                <LuUsers className="h-5 w-5 text-teal-600" />
+                <p className="mt-3 font-medium text-slate-900">Students</p>
+                <p className="mt-1 text-xs font-medium text-emerald-700">Directory connected</p>
+              </Link>
               <Link
                 to="/omr"
                 className="rounded-2xl border border-blue-200 bg-white p-5 transition hover:border-blue-400 hover:shadow-sm"

@@ -5,6 +5,7 @@ from app.database import Base, engine
 from fastapi.middleware.cors import CORSMiddleware
 import app.models  # noqa: F401 - register all SQLAlchemy models before create_all
 from app.routers.authrouter import router as auth_router
+from app.routers.studentrouter import router as student_router
 
 cors_origins = [
     origin.strip()
@@ -36,4 +37,5 @@ def home():
 
 
 app.include_router(auth_router)
+app.include_router(student_router)
 

@@ -16,6 +16,7 @@ import {
   LuScanLine,
   LuShieldAlert,
   LuUpload,
+  LuUsers,
 } from 'react-icons/lu'
 import { getErrorMessage } from '@/api/client'
 import {
@@ -332,6 +333,13 @@ export function OmrEvaluationPage() {
           >
             <LuChartColumn className="h-4 w-4" />
             Overview
+          </Link>
+          <Link
+            to="/students"
+            className="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white"
+          >
+            <LuUsers className="h-4 w-4" />
+            Students
           </Link>
           <Link
             to="/omr"

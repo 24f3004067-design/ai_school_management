@@ -30,6 +30,7 @@ export interface MessageResponse {
 }
 
 export const apiStatusQueryKey = ['api-status'] as const
+export const currentUserQueryKey = ['current-user'] as const
 
 // POST /auth/register -> 201 { id, username, email, role }
 export async function registerUser(data: RegisterRequest) {
@@ -46,6 +47,12 @@ export async function loginUser(data: LoginRequest) {
 // POST /auth/logout (needs the Bearer token, added by the interceptor) -> { message }
 export async function logoutUser() {
   const response = await api.post<MessageResponse>('/auth/logout')
+  return response.data
+}
+
+// GET /auth/me (needs the Bearer token) -> { id, username, email, role }
+export async function getCurrentUser() {
+  const response = await api.get<UserResponse>('/auth/me')
   return response.data
 }
 
