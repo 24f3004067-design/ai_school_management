@@ -11,11 +11,8 @@ from app.schemas.authschema import (
 )
 from app.services.auth_service import login_user, logout_user, register_user
 
+router = APIRouter(prefix="/auth", tags=["Authentication"])
 
-router = APIRouter(
-    prefix="/auth",
-    tags=["Authentication"]
-)
 
 # Register endpoint
 @router.post("/register", response_model=UserResponse, status_code=201)

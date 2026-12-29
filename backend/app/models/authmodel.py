@@ -1,17 +1,13 @@
 from datetime import datetime, timezone
-from sqlalchemy import Column, Integer,Boolean, String, DateTime, Enum
+from sqlalchemy import Column, Integer, Boolean, String, DateTime, Enum
 from app.database import Base
 
 
 def get_current_time():
     return datetime.now(timezone.utc)
 
-UserRole = Enum(
-    "admin",
-    "teacher",
-    "student",
-    name="user_role"
-)
+
+UserRole = Enum("admin", "teacher", "student", name="user_role")
 
 
 class User(Base):
@@ -24,16 +20,13 @@ class User(Base):
     role = Column(UserRole, nullable=False, default="student")
     hashed_password = Column(String(255), nullable=False)
     created_at = Column(
-        DateTime(timezone=True),
-        nullable=False,
-        default=get_current_time
+        DateTime(timezone=True), nullable=False, default=get_current_time
     )
     updated_at = Column(
         DateTime(timezone=True),
-        nullable=False, 
+        nullable=False,
         default=get_current_time,
-        onupdate=get_current_time
+        onupdate=get_current_time,
     )
 
     is_active = Column(Boolean, nullable=False, default=True)
-

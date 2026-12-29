@@ -12,7 +12,8 @@ class UserCreate(BaseModel):
     email: EmailStr = Field(max_length=150)
     password: str = Field(min_length=8, max_length=128)
     role: Literal["admin", "teacher", "student"] = "student"
-    
+
+
 class UserLogin(BaseModel):
     email: EmailStr
     password: str

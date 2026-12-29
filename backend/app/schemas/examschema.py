@@ -4,8 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-
 # --- Academics ---
+
 
 class AssignedPairOut(BaseModel):
     class_id: int
@@ -90,6 +90,7 @@ class StudentProfileOut(BaseModel):
 
 # --- Exams ---
 
+
 class ExamCreate(BaseModel):
     class_id: int
     subject_id: int
@@ -120,6 +121,7 @@ class ExamOut(BaseModel):
 
 
 # --- Master OMR Answer Key ---
+
 
 class MasterAnswerKeyOut(BaseModel):
     id: int
@@ -162,6 +164,7 @@ class MasterKeyConfirmRequest(BaseModel):
 
 
 # --- Student Submissions & Evaluation ---
+
 
 class SubmissionAnswerOut(BaseModel):
     question_number: int
