@@ -30,6 +30,7 @@ import {
   type StudentRecord,
 } from '@/api/students'
 import { Button } from '@/components/Button'
+import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal'
 import { ErrorAlert } from '@/components/ErrorAlert'
 import { FormInput } from '@/components/FormInput'
 
@@ -50,6 +51,7 @@ export function StudentsPage() {
 
   // Edit student state (admin only)
   const [editing, setEditing] = useState<StudentRecord | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<StudentRecord | null>(null)
   const [editRollNumber, setEditRollNumber] = useState('')
   const [editClassName, setEditClassName] = useState('')
   const [editSection, setEditSection] = useState('')
@@ -112,6 +114,7 @@ export function StudentsPage() {
     mutationFn: (studentId: number) => deleteStudent(studentId),
     onSuccess: () => {
       toast.success('Student record deleted.')
+      setDeleteTarget(null)
       queryClient.invalidateQueries({ queryKey: studentsQueryKey })
       queryClient.invalidateQueries({ queryKey: availableStudentUsersQueryKey })
     },
@@ -126,9 +129,7 @@ export function StudentsPage() {
   }
 
   function handleDelete(student: StudentRecord) {
-    if (window.confirm(`Remove student record for "${student.username}" (Roll ${student.roll_number})?`)) {
-      deleteMutation.mutate(student.id)
-    }
+    setDeleteTarget(student)
   }
 
   const allStudents = studentsQuery.data ?? []
@@ -508,6 +509,21 @@ export function StudentsPage() {
           )}
         </main>
       </div>
+
+      <ConfirmDeleteModal
+        open={deleteTarget !== null}
+        title="Delete student record?"
+        message={
+          deleteTarget
+            ? `Remove student "${deleteTarget.username}" (Roll ${deleteTarget.roll_number}) from the students directory?`
+            : ''
+        }
+        isLoading={deleteMutation.isPending}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (deleteTarget) deleteMutation.mutate(deleteTarget.id)
+        }}
+      />
     </div>
   )
 }

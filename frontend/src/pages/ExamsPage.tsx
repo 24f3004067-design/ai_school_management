@@ -5,6 +5,7 @@ import Skeleton from 'react-loading-skeleton'
 import { toast } from 'react-toastify'
 import {
   LuBan,
+  LuBrainCircuit,
   LuChartColumn,
   LuCheck,
   LuClipboardList,
@@ -38,6 +39,7 @@ import {
   type ExamStatus,
 } from '@/api/exams'
 import { Button } from '@/components/Button'
+import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal'
 import { ErrorAlert } from '@/components/ErrorAlert'
 import { FormInput } from '@/components/FormInput'
 
@@ -71,6 +73,7 @@ export function ExamsPage() {
 
   // Edit form state
   const [editing, setEditing] = useState<ExamRecord | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<ExamRecord | null>(null)
   const [editTitle, setEditTitle] = useState('')
   const [editSubject, setEditSubject] = useState('')
   const [editClassName, setEditClassName] = useState('')
@@ -174,6 +177,7 @@ export function ExamsPage() {
       toast.success('Exam deleted.')
       if (selectedExamId === deletedId) setSelectedExamId(null)
       if (editing?.id === deletedId) setEditing(null)
+      setDeleteTarget(null)
       queryClient.invalidateQueries({ queryKey: examsQueryKey })
     },
     onError: (err) => toast.error(getErrorMessage(err)),
@@ -194,9 +198,7 @@ export function ExamsPage() {
   }
 
   function handleDelete(exam: ExamRecord) {
-    if (window.confirm(`Delete exam "${exam.title}"? This cannot be undone.`)) {
-      deleteMutation.mutate(exam.id)
-    }
+    setDeleteTarget(exam)
   }
 
   const allExams = examsQuery.data ?? []
@@ -590,6 +592,14 @@ export function ExamsPage() {
                                       </>
                                     )}
                                     <Link
+                                      to={`/exams/${exam.id}/intelligence`}
+                                      className="rounded-lg p-1.5 text-slate-600 hover:bg-purple-50 hover:text-purple-700"
+                                      aria-label={`Exam intelligence for ${exam.title}`}
+                                      title="Exam intelligence"
+                                    >
+                                      <LuBrainCircuit className="h-4 w-4" />
+                                    </Link>
+                                    <Link
                                       to={`/exams/${exam.id}/answer-keys`}
                                       className="rounded-lg p-1.5 text-slate-600 hover:bg-teal-50 hover:text-teal-700"
                                       aria-label={`Answer keys for ${exam.title}`}
@@ -705,13 +715,22 @@ export function ExamsPage() {
 
                     <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3.5">
                       {detailQuery.isSuccess && (
-                        <Link
-                          to={`/exams/${detailQuery.data.id}/answer-keys`}
-                          className="mr-auto inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
-                        >
-                          <LuKeyRound className="h-4 w-4" />
-                          Answer keys
-                        </Link>
+                        <>
+                          <Link
+                            to={`/exams/${detailQuery.data.id}/answer-keys`}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
+                          >
+                            <LuKeyRound className="h-4 w-4" />
+                            Answer keys
+                          </Link>
+                          <Link
+                            to={`/exams/${detailQuery.data.id}/intelligence`}
+                            className="mr-auto inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
+                          >
+                            <LuBrainCircuit className="h-4 w-4" />
+                            Intelligence
+                          </Link>
+                        </>
                       )}
                       {detailQuery.isSuccess && isAdmin && detailQuery.data.status === 'pending' && (
                         <>
@@ -746,6 +765,21 @@ export function ExamsPage() {
           )}
         </main>
       </div>
+
+      <ConfirmDeleteModal
+        open={deleteTarget !== null}
+        title="Delete exam?"
+        message={
+          deleteTarget
+            ? `Delete exam "${deleteTarget.title}" (${deleteTarget.subject})? This action cannot be undone.`
+            : ''
+        }
+        isLoading={deleteMutation.isPending}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (deleteTarget) deleteMutation.mutate(deleteTarget.id)
+        }}
+      />
     </div>
   )
 }

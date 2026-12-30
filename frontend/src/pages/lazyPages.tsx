@@ -24,3 +24,6 @@ export const ExamsPage = lazy(() =>
 export const AnswerKeysPage = lazy(() =>
   import('@/pages/AnswerKeysPage').then(({ AnswerKeysPage }) => ({ default: AnswerKeysPage })),
 )
+export const ExamIntelligencePage = lazy(() =>
+  import('@/pages/ExamIntelligencePage').then(({ ExamIntelligencePage }) => ({ default: ExamIntelligencePage })),
+)

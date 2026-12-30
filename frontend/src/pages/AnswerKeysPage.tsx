@@ -35,6 +35,7 @@ import {
 } from '@/api/answerKeys'
 import { examsQueryKey, getExam, listExams, type ExamStatus } from '@/api/exams'
 import { Button } from '@/components/Button'
+import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal'
 import { ErrorAlert } from '@/components/ErrorAlert'
 import { FormInput } from '@/components/FormInput'
 
@@ -111,6 +112,7 @@ export function AnswerKeysPage() {
 
   // Edit state
   const [editing, setEditing] = useState<AnswerKeyRecord | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<AnswerKeyRecord | null>(null)
   const [editQNum, setEditQNum] = useState('')
   const [editAnswer, setEditAnswer] = useState('')
   const [editMarks, setEditMarks] = useState('')
@@ -202,6 +204,7 @@ export function AnswerKeysPage() {
     onSuccess: (_, deletedId) => {
       toast.success('Question deleted.')
       if (editing?.id === deletedId) setEditing(null)
+      setDeleteTarget(null)
       queryClient.invalidateQueries({ queryKey: answerKeysQueryKey(examId) })
     },
     onError: (err) => toast.error(getErrorMessage(err)),
@@ -238,9 +241,7 @@ export function AnswerKeysPage() {
   }
 
   function handleDelete(item: AnswerKeyRecord) {
-    if (window.confirm(`Delete question Q${item.question_number} from this answer key?`)) {
-      deleteMutation.mutate(item.id)
-    }
+    setDeleteTarget(item)
   }
 
   function handleSubmitApproval() {
@@ -679,6 +680,21 @@ export function AnswerKeysPage() {
           )}
         </main>
       </div>
+
+      <ConfirmDeleteModal
+        open={deleteTarget !== null}
+        title="Delete answer key question?"
+        message={
+          deleteTarget
+            ? `Delete question Q${deleteTarget.question_number} (answer: ${deleteTarget.correct_answer}) from this exam?`
+            : ''
+        }
+        isLoading={deleteMutation.isPending}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (deleteTarget) deleteMutation.mutate(deleteTarget.id)
+        }}
+      />
     </div>
   )
 }

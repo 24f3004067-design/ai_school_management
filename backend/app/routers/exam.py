@@ -4,7 +4,13 @@ from sqlalchemy.orm import Session
 from app.core.security import require_roles
 from app.database import get_db
 from app.models.authmodel import User
-from app.schemas.examschema import ExamCreate, ExamResponse, ExamUpdate
+from app.schemas.examschema import (
+    ExamCreate,
+    ExamIntelligenceResponse,
+    ExamResponse,
+    ExamUpdate,
+)
+from app.services.exam_intelligence_service import compute_exam_intelligence
 from app.services.exam_service import (
     approve_exam,
     create_exam,
@@ -90,3 +96,12 @@ def reject(
     db: Session = Depends(get_db),
 ):
     return reject_exam(exam_id, current_user, db)
+
+
+@router.get("/{exam_id}/intelligence", response_model=ExamIntelligenceResponse)
+def intelligence(
+    exam_id: int,
+    current_user: User = Depends(require_roles("admin", "teacher")),
+    db: Session = Depends(get_db),
+):
+    return compute_exam_intelligence(exam_id, current_user, db)
